@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Research — 2026-08-23 · Forward</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* Forward Research — embedded copy lives in each index.html <style> too */
+
+:root {
+  --void: #04060c;
+  --panel: rgba(14, 22, 38, 0.72);
+  --panel-edge: rgba(140, 200, 255, 0.16);
+  --text: #e8f0f8;
+  --muted: #93a7bc;
+  --cyan: #2fe0d2;
+  --cyan-2: #6ef0e6;
+  --gold: #f0c46a;
+  --gold-2: #ffd993;
+  --magenta: #ff7aad;
+  --physics: var(--cyan);
+  --maths: var(--gold);
+  --font-display: "Fraunces", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  --max: 52rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: dark; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--void);
+  overflow-x: hidden;
+}
+
+/* Layered cosmos */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(47, 224, 210, 0.18), transparent 55%),
+    radial-gradient(900px 600px at 92% 8%, rgba(240, 196, 106, 0.14), transparent 50%),
+    radial-gradient(800px 500px at 70% 90%, rgba(90, 70, 180, 0.12), transparent 55%),
+    radial-gradient(100% 100% at 50% 50%, #0a1220 0%, var(--void) 70%);
+}
+
+.sky-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.4;
+  background-image:
+    linear-gradient(rgba(100, 170, 220, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 170, 220, 0.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 20%, transparent 75%);
+  animation: grid-drift 50s linear infinite;
+  pointer-events: none;
+}
+
+.sky-noise {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.07;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes grid-drift {
+  to { background-position: 56px 56px; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes draw-wave {
+  from { stroke-dashoffset: 420; }
+  to { stroke-dashoffset: 0; }
+}
+
+a {
+  color: var(--cyan-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: #fff; }
+
+.shell {
+  width: min(100% - 2rem, calc(var(--max) + 8rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 5rem;
+}
+
+/* Top */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0 1.5rem;
+  animation: rise 0.6s ease both;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.brand b {
+  font-weight: 500;
+  font-style: italic;
+  color: var(--cyan);
+}
+
+.meta-line {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Hero composition */
+.hero {
+  position: relative;
+  min-height: min(72vh, 560px);
+  display: grid;
+  align-content: end;
+  padding: 2rem 0 2.5rem;
+  margin-bottom: 2rem;
+  animation: rise 0.85s ease 0.05s both;
+  border-bottom: 1px solid var(--panel-edge);
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-art svg {
+  position: absolute;
+  right: -4%;
+  top: 0;
+  width: min(620px, 92vw);
+  height: 100%;
+  opacity: 0.9;
+}
+
+.hero-art .ring {
+  transform-origin: 260px 220px;
+  animation: orbit 48s linear infinite;
+}
+.hero-art .ring-2 {
+  transform-origin: 260px 220px;
+  animation: orbit 72s linear infinite reverse;
+}
+.hero-art .wave {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.4;
+  stroke-dasharray: 420;
+  animation: draw-wave 3.2s ease-out both;
+  filter: drop-shadow(0 0 6px rgba(47, 224, 210, 0.55));
+}
+.hero-art .dot {
+  fill: var(--gold);
+  animation: pulse-soft 2.8s ease-in-out infinite;
+}
+
+.eyebrow {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 1.1rem;
+  max-width: 11ch;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 9vw, 5.4rem);
+  font-weight: 550;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 500;
+  background: linear-gradient(120deg, var(--cyan-2), #9ad0ff 45%, var(--gold-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lede {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
+.window-box {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.75rem;
+  display: inline-block;
+  padding: 0.95rem 1.2rem;
+  border: 1px solid var(--panel-edge);
+  background: linear-gradient(135deg, rgba(47, 224, 210, 0.1), rgba(14, 22, 38, 0.5));
+  backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--muted);
+  box-shadow: 0 0 40px rgba(47, 224, 210, 0.08);
+}
+.window-box strong {
+  color: var(--cyan-2);
+  font-weight: 500;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.75rem 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  animation: rise 0.7s ease both;
+}
+.section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(240, 196, 106, 0.55), transparent);
+}
+
+.findings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.finding {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.25rem 1.25rem;
+  padding: 1.6rem 1.6rem 1.6rem 1.35rem;
+  border: 1px solid var(--panel-edge);
+  background:
+    linear-gradient(155deg, rgba(47, 224, 210, 0.06), transparent 40%),
+    var(--panel);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 18px 50px rgba(0, 0, 0, 0.35);
+  animation: rise 0.8s ease both;
+  overflow: hidden;
+}
+
+.finding::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -40% auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 224, 210, 0.12), transparent 65%);
+  pointer-events: none;
+}
+
+.finding.field-maths {
+  background:
+    linear-gradient(155deg, rgba(240, 196, 106, 0.07), transparent 40%),
+    var(--panel);
+}
+.finding.field-maths::after {
+  background: radial-gradient(circle, rgba(240, 196, 106, 0.12), transparent 65%);
+}
+
+.finding:nth-child(1) { animation-delay: 0.08s; }
+.finding:nth-child(2) { animation-delay: 0.14s; }
+.finding:nth-child(3) { animation-delay: 0.2s; }
+.finding:nth-child(4) { animation-delay: 0.26s; }
+.finding:nth-child(5) { animation-delay: 0.32s; }
+.finding:nth-child(6) { animation-delay: 0.38s; }
+
+.finding-num {
+  grid-row: 1 / span 3;
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  background: linear-gradient(180deg, var(--cyan-2), rgba(47, 224, 210, 0.15));
+  -webkit-background-clip: text;
+  background-clip: text;
+  padding-top: 0.15rem;
+}
+
+.finding.field-maths .finding-num {
+  background: linear-gradient(180deg, var(--gold-2), rgba(240, 196, 106, 0.15));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.finding-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.pill {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+.pill.physics {
+  color: var(--cyan-2);
+  background: rgba(47, 224, 210, 0.12);
+  border-color: rgba(47, 224, 210, 0.35);
+}
+.pill.maths {
+  color: var(--gold-2);
+  background: rgba(240, 196, 106, 0.12);
+  border-color: rgba(240, 196, 106, 0.35);
+}
+.pill.conf-high {
+  color: #8fe3b0;
+  background: rgba(80, 200, 140, 0.12);
+  border-color: rgba(80, 200, 140, 0.35);
+}
+.pill.conf-medium {
+  color: var(--gold-2);
+  background: rgba(240, 196, 106, 0.12);
+  border-color: rgba(240, 196, 106, 0.35);
+}
+.pill.conf-low {
+  color: var(--magenta);
+  background: rgba(255, 122, 173, 0.12);
+  border-color: rgba(255, 122, 173, 0.35);
+}
+
+.finding h2 {
+  margin: 0.35rem 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.finding dl {
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.finding dt {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.finding dd {
+  margin: 0;
+  color: var(--text);
+}
+.finding dd.muted { color: var(--muted); }
+
+.eq {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--cyan-2);
+  padding: 0 0.15em;
+}
+
+.sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sources li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid rgba(140, 200, 255, 0.12);
+  animation: rise 0.7s ease both;
+}
+
+.sources .src-title {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 550;
+  color: var(--text);
+  text-decoration: none;
+}
+.sources .src-title:hover { color: var(--cyan-2); }
+
+.sources .src-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.discarded {
+  padding: 1.25rem 1.35rem;
+  border: 1px dashed rgba(140, 200, 255, 0.22);
+  background: rgba(10, 16, 28, 0.55);
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+.discarded ul {
+  margin: 0.55rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.footer {
+  margin-top: 3.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--panel-edge);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.day-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.day-list a {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  padding: 1.25rem 1rem;
+  margin: 0 -1rem;
+  border: 1px solid transparent;
+  border-bottom-color: rgba(140, 200, 255, 0.12);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+.day-list a:hover {
+  transform: translateX(6px);
+  background: rgba(47, 224, 210, 0.05);
+  border-color: rgba(47, 224, 210, 0.2);
+}
+.day-list time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  padding-top: 0.45rem;
+}
+.day-list strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 550;
+  color: var(--text);
+}
+.day-list span {
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .finding { grid-template-columns: 1fr; }
+  .finding-num { grid-row: auto; font-size: 2.2rem; }
+  .day-list a { grid-template-columns: 1fr; gap: 0.35rem; }
+  .hero { min-height: 480px; }
+  .hero-art svg { opacity: 0.45; }
+}
+
+</style></head><body>
+<div class="sky"></div><div class="sky-grid"></div><div class="sky-noise"></div>
+<div class="shell"><header class="topbar"><a class="brand" href="../index.html">Forward <b>Research</b></a><p class="meta-line">Physics · Maths · 2026-08-23</p></header>
+<section class="hero"><div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle class="ring" cx="260" cy="220" r="150" stroke="rgba(47,224,210,0.35)" stroke-width="1" stroke-dasharray="4 10"/>
+  <circle class="ring-2" cx="260" cy="220" r="100" stroke="rgba(240,196,106,0.4)" stroke-width="1" stroke-dasharray="2 8"/>
+  <path class="wave" d="M40 260 C 100 180, 160 320, 220 240 S 340 140, 400 220 S 470 300, 500 230"/>
+  <circle class="dot" cx="260" cy="220" r="4"/>
+</svg></div><p class="eyebrow">Daily laboratory notes</p>
+<h1>Field notes for <em>23 Aug</em></h1>
+<p class="lede">Parity measurements prepare squeezed, cat and GKP bosonic states, slowly rotating polarisation suppresses fusion CBET, a YIG cavity emits room-temperature correlated microwave pairs, on-chip magnonic combs span an octave with thousands of lines, cryogenic tweezers reach 1,024 defect-free atoms, AFQMC hits bulk solid limits, and Tarski’s 1956 linear-order sum problem is settled.</p>
+<div class="window-box"><strong>Observation window</strong><br />Primary: 2026-08-22 → 2026-08-23 (Europe/Athens Sunday run)<br />Extended: 18–21 Aug Nat. Electron. / PRX / PRX Quantum VoRs + 20 Aug maths arXiv (weekend APS/Nature research thin after Saturday digest)</div></section>
+<p class="section-label">Findings</p><div class="findings">
+<article class="finding field-physics">
+        <div class="finding-num">01</div>
+        <div class="finding-head"><span class="pill physics">physics</span><span class="pill conf-high">high</span></div>
+        <h2>Preparing squeezed, cat and GKP states with parity measurements</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Lin, Li, Feng, Zhou, Mollano, Ivannikov, Fadel &amp; Byrnes (npj Quantum Information, VoR 22 Aug 2026; DOI 10.1038/s41534-026-01361-5; arXiv:2602.08209) propose a protocol that reuses displaced parity measurements — already standard for Wigner tomography in the strong dispersive regime — to prepare bosonic states. They report generating squeezed states with ~9&nbsp;dB of quantum noise reduction after three parity measurements (and larger squeezing with more measurements in the lossless limit), and show the same toolkit generalises to cat and Gottesman–Kitaev–Preskill (GKP) states; with more general dispersive measurements and displacements the scheme is universal for arbitrary bosonic states.</dd></div>
+          <div><dt>Why it matters</dt><dd>Cat and GKP states are central resources for bosonic quantum error correction; a preparation route that piggybacks on hardware already used for tomography lowers the experimental barrier across circuit QED, quantum acoustics and trapped ions.</dd></div>
+          <div><dt>Source</dt><dd><a href="https://doi.org/10.1038/s41534-026-01361-5" rel="noopener">doi.org/10.1038/s41534-026-01361-5</a></dd></div>
+        </dl>
+</article>
+<article class="finding field-physics">
+        <div class="finding-num">02</div>
+        <div class="finding-head"><span class="pill physics">physics</span><span class="pill conf-high">high</span></div>
+        <h2>Slowly rotating polarisation suppresses cross-beam energy transfer</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Raj, Sunahara, Cohen, Gandrothula, Follett, Pattison, Rudy &amp; Nakamura (Communications Physics, VoR 22 Aug 2026; DOI 10.1038/s42005-026-02829-8) show that when two laser beams cross in an inhomogeneous, expanding plasma, the local polarisation in the overlap region can evolve into a slowly rotating polarisation (SRP) that inhibits the stimulated scattering responsible for cross-beam energy transfer (CBET). Two-dimensional simulations and Stokes-parameter analysis find the mechanism works for both side- and back-scattering CBET geometries at intensities relevant to fusion-class lasers with sufficiently narrow bandwidth.</dd></div>
+          <div><dt>Why it matters</dt><dd>CBET redistributes drive energy in inertial confinement fusion and remains a major control problem; a polarisation-dynamics route that uses existing narrowband lasers offers a concrete coupling knob for direct-drive designs.</dd></div>
+          <div><dt>Source</dt><dd><a href="https://doi.org/10.1038/s42005-026-02829-8" rel="noopener">doi.org/10.1038/s42005-026-02829-8</a></dd></div>
+        </dl>
+</article>
+<article class="finding field-physics">
+        <div class="finding-num">03</div>
+        <div class="finding-head"><span class="pill physics">physics</span><span class="pill conf-high">high</span></div>
+        <h2>Room-temperature cavity–magnonic source of correlated microwave pairs</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Wang, Karthigeyan, Chou &amp; Liu (Nature Electronics, VoR 19 Aug 2026; DOI 10.1038/s41928-026-01689-y) couple a printed-circuit-board microstrip resonator to an yttrium iron garnet (YIG) film so that a magnon mode interacts simultaneously with two cavity photon modes. One input microwave photon splits into a pair of magnon polaritons at distinct frequencies with strong intermode correlations, and the nonlinear dynamics support true-randomness and multichannel correlations used to demonstrate microwave communication through two noisy channels — all at room temperature rather than millikelvin cryogenics.</dd></div>
+          <div><dt>Why it matters</dt><dd>Quantum-limited microwave sources usually demand dilution refrigerators; a room-temperature correlated magnon–photon source widens access for sensing, amplification and communication.</dd></div>
+          <div><dt>Source</dt><dd><a href="https://doi.org/10.1038/s41928-026-01689-y" rel="noopener">doi.org/10.1038/s41928-026-01689-y</a></dd></div>
+        </dl>
+</article>
+<article class="finding field-physics">
+        <div class="finding-num">04</div>
+        <div class="finding-head"><span class="pill physics">physics</span><span class="pill conf-high">high</span></div>
+        <h2>Octave-spanning on-chip magnonic frequency combs</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Yan, Bi, Wang, Flajšman, van Dijken &amp; Qin (Nature Electronics, VoR 20 Aug 2026; DOI 10.1038/s41928-026-01686-1) generate an octave-spanning magnonic frequency comb in a continuous YIG thin film by multi-tone excitation that drives spin-wave modulation instability via four-magnon scattering. They report combs with over 2,100 lines, densities up to 200 lines per kilohertz, decay lengths of hundreds of micrometres, tunable line count and spacing, and a magnonic “ruler” that detects microwave frequencies with high precision.</dd></div>
+          <div><dt>Why it matters</dt><dd>Magnonic analogues of optical frequency combs have been bandwidth-limited; thousands of on-chip comb lines open denser microwave metrology and spin-wave information processing.</dd></div>
+          <div><dt>Source</dt><dd><a href="https://doi.org/10.1038/s41928-026-01686-1" rel="noopener">doi.org/10.1038/s41928-026-01686-1</a></dd></div>
+        </dl>
+</article>
+<article class="finding field-physics">
+        <div class="finding-num">05</div>
+        <div class="finding-head"><span class="pill physics">physics</span><span class="pill conf-high">high</span></div>
+        <h2>Defect-free thousand-atom tweezer arrays at 4&nbsp;K</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Lim, Mamann, Pichard, Bourachot, Lindberg, Hamot and collaborators (PRX Quantum, VoR 18 Aug 2026; DOI 10.1103/45t1-vl5y) operate a 4&nbsp;K cryogenic platform with high-NA optics for large-scale optical tweezers compatible with Rydberg manipulation. Combining two trapping wavelengths and suppressing rearrangement/imaging losses, they prepare defect-free arrays with up to 1,024 atoms and report trapping lifetimes around 5,000&nbsp;s.</dd></div>
+          <div><dt>Why it matters</dt><dd>Neutral-atom quantum processors scale with array size and hold time; thousand-site, hour-scale cryogenic tweezers shrink a practical bottleneck for analog and digital atom-array computing.</dd></div>
+          <div><dt>Source</dt><dd><a href="https://doi.org/10.1103/45t1-vl5y" rel="noopener">doi.org/10.1103/45t1-vl5y</a></dd></div>
+        </dl>
+</article>
+<article class="finding field-physics">
+        <div class="finding-num">06</div>
+        <div class="finding-head"><span class="pill physics">physics</span><span class="pill conf-high">high</span></div>
+        <h2>Ab initio AFQMC pushed to the thermodynamic limit</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Zhang, Chen, Rettig, Jiang, Robinson, Dinh and collaborators (Physical Review X, VoR 19 Aug 2026; DOI 10.1103/dtly-b2lp) combine tensor hypercontraction with <span class="eq">k</span>-point symmetry to reduce auxiliary-field quantum Monte Carlo (AFQMC) for solids to <span class="eq">O(N³)</span> compute and <span class="eq">O(N²)</span> memory with an arbitrary basis. The reformulation enables simultaneous, controlled extrapolation of full-system AFQMC to the thermodynamic and complete-basis-set limits across insulating, metallic and strongly correlated solids without embedding, local approximations or empirical finite-size corrections.</dd></div>
+          <div><dt>Why it matters</dt><dd>Predictive condensed-matter theory needs systematically improvable many-body methods that actually reach bulk limits; making AFQMC scale like diffusion Monte Carlo for solids is a concrete step toward that standard.</dd></div>
+          <div><dt>Source</dt><dd><a href="https://doi.org/10.1103/dtly-b2lp" rel="noopener">doi.org/10.1103/dtly-b2lp</a></dd></div>
+        </dl>
+</article>
+<article class="finding field-maths">
+        <div class="finding-num">07</div>
+        <div class="finding-head"><span class="pill maths">maths</span><span class="pill conf-high">high</span></div>
+        <h2>Tarski’s additive arithmetic of linear orders</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Ervin &amp; Paul (arXiv:2608.20309, 20 Aug) develop the arithmetic of linear orders under ordered sum via a Euclidean algorithm for almost additively commuting pairs. Among other classical unifications (Lindenbaum division; Aronszajn’s representation for commuting pairs), they solve Tarski’s 1956 question: if <span class="eq">nA + mB ≅ kB + lA</span> for natural numbers <span class="eq">n,m,k,l ≥ 1</span>, must <span class="eq">A + B ≅ B + A</span>? Tarski–Chang had affirmative answers for special coefficients; Ervin–Paul prove the answer is yes in general, and also characterise additively commuting pairs and which commutative semigroups embed in <span class="eq">(LO, +)</span>.</dd></div>
+          <div><dt>Why it matters</dt><dd>Ordered-sum arithmetic is a foundational piece of order theory; closing a seventy-year Tarski problem with a Euclidean toolkit reorganises how commuting linear orders are understood (preprint).</dd></div>
+          <div><dt>Source</dt><dd><a href="https://arxiv.org/abs/2608.20309" rel="noopener">arxiv.org/abs/2608.20309</a></dd></div>
+        </dl>
+</article>
+</div>
+<p class="section-label">Sources</p>
+<ul class="sources">
+<li><a class="src-title" href="https://doi.org/10.1038/s41534-026-01361-5" rel="noopener">Preparing squeezed, cat and GKP states with parity measurements</a><span class="src-meta">Lin, Li, Feng, Zhou, Mollano, Ivannikov, Fadel &amp; Byrnes · npj Quantum Inf. · DOI 10.1038/s41534-026-01361-5</span></li>
+<li><a class="src-title" href="https://doi.org/10.1038/s42005-026-02829-8" rel="noopener">Slowly rotating polarisation suppresses CBET in fusion plasmas</a><span class="src-meta">Raj, Sunahara, Cohen et al. · Commun. Phys. · DOI 10.1038/s42005-026-02829-8</span></li>
+<li><a class="src-title" href="https://doi.org/10.1038/s41928-026-01689-y" rel="noopener">Room-temperature cavity–magnonic correlated microwave pairs</a><span class="src-meta">Wang, Karthigeyan, Chou &amp; Liu · Nat. Electron. · DOI 10.1038/s41928-026-01689-y</span></li>
+<li><a class="src-title" href="https://doi.org/10.1038/s41928-026-01686-1" rel="noopener">On-chip broadband magnonic frequency combs</a><span class="src-meta">Yan, Bi, Wang, Flajšman, van Dijken &amp; Qin · Nat. Electron. · DOI 10.1038/s41928-026-01686-1</span></li>
+<li><a class="src-title" href="https://doi.org/10.1103/45t1-vl5y" rel="noopener">Defect-free thousand-atom arrays at 4&nbsp;K</a><span class="src-meta">Lim, Mamann, Pichard et al. · PRX Quantum · DOI 10.1103/45t1-vl5y</span></li>
+<li><a class="src-title" href="https://doi.org/10.1103/dtly-b2lp" rel="noopener">Ab initio AFQMC in the thermodynamic limit</a><span class="src-meta">Zhang, Chen, Rettig et al. · Phys. Rev. X · DOI 10.1103/dtly-b2lp</span></li>
+<li><a class="src-title" href="https://arxiv.org/abs/2608.20309" rel="noopener">The Additive Arithmetic of Linear Orders</a><span class="src-meta">Ervin &amp; Paul · arXiv:2608.20309</span></li>
+<li><a class="src-title" href="https://doi.org/10.1038/s42005-026-02834-x" rel="noopener">Dynamic modulation of long-range photon-magnon coupling</a><span class="src-meta">Joseph, Smith, Weides &amp; Macêdo · Commun. Phys. · DOI 10.1038/s42005-026-02834-x · watchlist</span></li>
+<li><a class="src-title" href="https://doi.org/10.1103/97jv-13r6" rel="noopener">Robust superradiance in disordered waveguide QED</a><span class="src-meta">Zhang, Malz &amp; Rabl · PRX Quantum · DOI 10.1103/97jv-13r6 · watchlist</span></li>
+<li><a class="src-title" href="https://doi.org/10.1103/x819-898d" rel="noopener">Kirkwood–Dirac nonpositivity as a QC resource</a><span class="src-meta">Thio, Yang, Yunger Halpern, De Bièvre &amp; Barnes · Phys. Rev. Lett. · DOI 10.1103/x819-898d · watchlist</span></li>
+<li><a class="src-title" href="https://arxiv.org/abs/2608.20292" rel="noopener">A new lower bound for the growth rate of Av(1324)</a><span class="src-meta">Norton · arXiv:2608.20292 · watchlist</span></li>
+</ul>
+<p class="section-label">Discarded / out of scope</p>
+<div class="discarded">
+<ul>
+<li>Saturday (22 Aug) digest items and earlier coverage (vacuum NbSe<sub>2</sub>, ultralow-k amorphous carbon, chiral β-Bi<sub>2</sub>Pd, etc.).</li>
+<li>Anonymous 17–21 Aug APS titles; Nature news/commentary; biology/medicine Sci. Adv.</li>
+<li>Communications Physics cooperation-game theory; National Science Review CPCM inverse-design ML.</li>
+</ul>
+</div>
+<footer class="footer"><span>LisaKnowledge vault</span><span>research/2026-08-23</span></footer></div></body></html>
