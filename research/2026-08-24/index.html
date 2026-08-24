@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Research — 2026-08-24 · Forward</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* Forward Research — embedded copy lives in each index.html <style> too */
+
+:root {
+  --void: #04060c;
+  --panel: rgba(14, 22, 38, 0.72);
+  --panel-edge: rgba(140, 200, 255, 0.16);
+  --text: #e8f0f8;
+  --muted: #93a7bc;
+  --cyan: #2fe0d2;
+  --cyan-2: #6ef0e6;
+  --gold: #f0c46a;
+  --gold-2: #ffd993;
+  --magenta: #ff7aad;
+  --physics: var(--cyan);
+  --maths: var(--gold);
+  --font-display: "Fraunces", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  --max: 52rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: dark; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--void);
+  overflow-x: hidden;
+}
+
+/* Layered cosmos */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(47, 224, 210, 0.18), transparent 55%),
+    radial-gradient(900px 600px at 92% 8%, rgba(240, 196, 106, 0.14), transparent 50%),
+    radial-gradient(800px 500px at 70% 90%, rgba(90, 70, 180, 0.12), transparent 55%),
+    radial-gradient(100% 100% at 50% 50%, #0a1220 0%, var(--void) 70%);
+}
+
+.sky-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.4;
+  background-image:
+    linear-gradient(rgba(100, 170, 220, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 170, 220, 0.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 20%, transparent 75%);
+  animation: grid-drift 50s linear infinite;
+  pointer-events: none;
+}
+
+.sky-noise {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.07;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes grid-drift {
+  to { background-position: 56px 56px; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes draw-wave {
+  from { stroke-dashoffset: 420; }
+  to { stroke-dashoffset: 0; }
+}
+
+a {
+  color: var(--cyan-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: #fff; }
+
+.shell {
+  width: min(100% - 2rem, calc(var(--max) + 8rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 5rem;
+}
+
+/* Top */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0 1.5rem;
+  animation: rise 0.6s ease both;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.brand b {
+  font-weight: 500;
+  font-style: italic;
+  color: var(--cyan);
+}
+
+.meta-line {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Hero composition */
+.hero {
+  position: relative;
+  min-height: min(72vh, 560px);
+  display: grid;
+  align-content: end;
+  padding: 2rem 0 2.5rem;
+  margin-bottom: 2rem;
+  animation: rise 0.85s ease 0.05s both;
+  border-bottom: 1px solid var(--panel-edge);
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-art svg {
+  position: absolute;
+  right: -4%;
+  top: 0;
+  width: min(620px, 92vw);
+  height: 100%;
+  opacity: 0.9;
+}
+
+.hero-art .ring {
+  transform-origin: 260px 220px;
+  animation: orbit 48s linear infinite;
+}
+.hero-art .ring-2 {
+  transform-origin: 260px 220px;
+  animation: orbit 72s linear infinite reverse;
+}
+.hero-art .wave {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.4;
+  stroke-dasharray: 420;
+  animation: draw-wave 3.2s ease-out both;
+  filter: drop-shadow(0 0 6px rgba(47, 224, 210, 0.55));
+}
+.hero-art .dot {
+  fill: var(--gold);
+  animation: pulse-soft 2.8s ease-in-out infinite;
+}
+
+.eyebrow {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 1.1rem;
+  max-width: 11ch;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 9vw, 5.4rem);
+  font-weight: 550;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 500;
+  background: linear-gradient(120deg, var(--cyan-2), #9ad0ff 45%, var(--gold-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lede {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
+.window-box {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.75rem;
+  display: inline-block;
+  padding: 0.95rem 1.2rem;
+  border: 1px solid var(--panel-edge);
+  background: linear-gradient(135deg, rgba(47, 224, 210, 0.1), rgba(14, 22, 38, 0.5));
+  backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--muted);
+  box-shadow: 0 0 40px rgba(47, 224, 210, 0.08);
+}
+.window-box strong {
+  color: var(--cyan-2);
+  font-weight: 500;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.75rem 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  animation: rise 0.7s ease both;
+}
+.section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(240, 196, 106, 0.55), transparent);
+}
+
+.findings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.finding {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.25rem 1.25rem;
+  padding: 1.6rem 1.6rem 1.6rem 1.35rem;
+  border: 1px solid var(--panel-edge);
+  background:
+    linear-gradient(155deg, rgba(47, 224, 210, 0.06), transparent 40%),
+    var(--panel);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 18px 50px rgba(0, 0, 0, 0.35);
+  animation: rise 0.8s ease both;
+  overflow: hidden;
+}
+
+.finding::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -40% auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 224, 210, 0.12), transparent 65%);
+  pointer-events: none;
+}
+
+.finding.field-maths {
+  background:
+    linear-gradient(155deg, rgba(240, 196, 106, 0.07), transparent 40%),
+    var(--panel);
+}
+.finding.field-maths::after {
+  background: radial-gradient(circle, rgba(240, 196, 106, 0.12), transparent 65%);
+}
+
+.finding:nth-child(1) { animation-delay: 0.08s; }
+.finding:nth-child(2) { animation-delay: 0.14s; }
+.finding:nth-child(3) { animation-delay: 0.2s; }
+.finding:nth-child(4) { animation-delay: 0.26s; }
+.finding:nth-child(5) { animation-delay: 0.32s; }
+.finding:nth-child(6) { animation-delay: 0.38s; }
+
+.finding-num {
+  grid-row: 1 / span 3;
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  background: linear-gradient(180deg, var(--cyan-2), rgba(47, 224, 210, 0.15));
+  -webkit-background-clip: text;
+  background-clip: text;
+  padding-top: 0.15rem;
+}
+
+.finding.field-maths .finding-num {
+  background: linear-gradient(180deg, var(--gold-2), rgba(240, 196, 106, 0.15));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.finding-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.pill {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+.pill.physics {
+  color: var(--cyan-2);
+  background: rgba(47, 224, 210, 0.12);
+  border-color: rgba(47, 224, 210, 0.35);
+}
+.pill.maths {
+  color: var(--gold-2);
+  background: rgba(240, 196, 106, 0.12);
+  border-color: rgba(240, 196, 106, 0.35);
+}
+.pill.conf-high {
+  color: #8fe3b0;
+  background: rgba(80, 200, 140, 0.12);
+  border-color: rgba(80, 200, 140, 0.35);
+}
+.pill.conf-medium {
+  color: var(--gold-2);
+  background: rgba(240, 196, 106, 0.12);
+  border-color: rgba(240, 196, 106, 0.35);
+}
+.pill.conf-low {
+  color: var(--magenta);
+  background: rgba(255, 122, 173, 0.12);
+  border-color: rgba(255, 122, 173, 0.35);
+}
+
+.finding h2 {
+  margin: 0.35rem 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.finding dl {
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.finding dt {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.finding dd {
+  margin: 0;
+  color: var(--text);
+}
+.finding dd.muted { color: var(--muted); }
+
+.eq {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--cyan-2);
+  padding: 0 0.15em;
+}
+
+.sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sources li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid rgba(140, 200, 255, 0.12);
+  animation: rise 0.7s ease both;
+}
+
+.sources .src-title {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 550;
+  color: var(--text);
+  text-decoration: none;
+}
+.sources .src-title:hover { color: var(--cyan-2); }
+
+.sources .src-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.discarded {
+  padding: 1.25rem 1.35rem;
+  border: 1px dashed rgba(140, 200, 255, 0.22);
+  background: rgba(10, 16, 28, 0.55);
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+.discarded ul {
+  margin: 0.55rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.footer {
+  margin-top: 3.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--panel-edge);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.day-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.day-list a {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  padding: 1.25rem 1rem;
+  margin: 0 -1rem;
+  border: 1px solid transparent;
+  border-bottom-color: rgba(140, 200, 255, 0.12);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+.day-list a:hover {
+  transform: translateX(6px);
+  background: rgba(47, 224, 210, 0.05);
+  border-color: rgba(47, 224, 210, 0.2);
+}
+.day-list time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  padding-top: 0.45rem;
+}
+.day-list strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 550;
+  color: var(--text);
+}
+.day-list span {
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .finding { grid-template-columns: 1fr; }
+  .finding-num { grid-row: auto; font-size: 2.2rem; }
+  .day-list a { grid-template-columns: 1fr; gap: 0.35rem; }
+  .hero { min-height: 480px; }
+  .hero-art svg { opacity: 0.45; }
+}
+
+</style></head><body>
+<div class="sky"></div><div class="sky-grid"></div><div class="sky-noise"></div>
+<div class="shell"><header class="topbar"><a class="brand" href="../index.html">Forward <b>Research</b></a><p class="meta-line">Physics · Maths · 2026-08-24</p></header>
+<section class="hero"><div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle class="ring" cx="260" cy="220" r="150" stroke="rgba(47,224,210,0.35)" stroke-width="1" stroke-dasharray="4 10"/>
+  <circle class="ring-2" cx="260" cy="220" r="100" stroke="rgba(240,196,106,0.4)" stroke-width="1" stroke-dasharray="2 8"/>
+  <path class="wave" d="M40 260 C 100 180, 160 320, 220 240 S 340 140, 400 220 S 470 300, 500 230"/>
+  <circle class="dot" cx="260" cy="220" r="4"/>
+</svg></div><p class="eyebrow">Daily laboratory notes</p>
+<h1>Field notes for <em>24 Aug</em></h1>
+<p class="lede">A quantum Sylvester solver returns matrix properties at near-linear condition-number cost, trapped ions benchmark critical quenches, pressurized UTe<sub>2</sub> pairing is mapped, a metasurface senses with undetected IR light, single-channel multi-qubit SPAM stays high-fidelity, and Monday’s maths list delivers Erdős’s van der Waerden bound plus sharp Neumann–Poincaré isoperimetry.</p>
+<div class="window-box"><strong>Observation window</strong><br />Primary: 2026-08-22 → 2026-08-24 (Europe/Athens Monday run)<br />Extended: 21 Aug npj Quantum Information VoRs + Monday maths arXiv listing (Fri–Sun submissions after the weekend; same-day APS/Nature research empty)</div></section>
+<p class="section-label">Findings</p><div class="findings">
+<article class="finding field-physics">
+        <div class="finding-num">01</div>
+        <div class="finding-head"><span class="pill physics">physics</span><span class="pill conf-high">high</span></div>
+        <h2>Quantum algorithm for linear matrix (Sylvester) equations</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Somma, Low, Berry &amp; Babbush (npj Quantum Information, VoR 21 Aug 2026; DOI 10.1038/s41534-026-01360-6; arXiv:2508.02822) give an efficient quantum algorithm for the Sylvester equation <span class="eq">AX + XB = C</span>. Assuming block-encoding access to <span class="eq">A</span>, <span class="eq">B</span> and <span class="eq">C</span>, they construct a block-encoding of the normalised solution <span class="eq">X/x</span> whose query and gate costs are nearly linear in a condition number set by <span class="eq">A</span> and <span class="eq">B</span> and only logarithmic in dimension and inverse error. Entrywise properties of <span class="eq">X</span> can therefore be extracted exponentially faster than by preparing <span class="eq">X</span> as a quantum state; the circuits can solve BQP-complete problems, with discussed links to Riccati equations and control theory.</dd></div>
+          <div><dt>Why it matters</dt><dd>Sylvester equations sit under linear control, Lyapunov analysis and open quantum dynamics; a dimension-efficient quantum route that returns usable matrix properties expands what quantum linear-algebra routines can deliver beyond state-vector HHL-style solvers.</dd></div>
+          <div><dt>Source</dt><dd><a href="https://doi.org/10.1038/s41534-026-01360-6" rel="noopener">doi.org/10.1038/s41534-026-01360-6</a></dd></div>
+        </dl>
+</article>
+<article class="finding field-physics">
+        <div class="finding-num">02</div>
+        <div class="finding-head"><span class="pill physics">physics</span><span class="pill conf-high">high</span></div>
+        <h2>Quantum quenches from criticality, benchmarked on trapped ions</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Wang, Grabarits, Cui, Zeng, Huang, Li, del Campo and collaborators (npj Quantum Information, VoR 22 Aug 2026; DOI 10.1038/s41534-026-01281-4) study fast quenches that start at a quantum critical point in the transverse-field Ising model and measure the resulting defect-number statistics on a trapped-ion quantum simulator. Cumulants of the defect distribution show universal scaling with quench depth — Gaussian at leading order with systematic subleading corrections — providing the first controlled experimental benchmark of fast-quench defect statistics near criticality and extending prior theory to the full statistical characterisation of defects.</dd></div>
+          <div><dt>Why it matters</dt><dd>Nonequilibrium critical dynamics underpins Kibble–Zurek physics and analogue quantum simulation; an ion-trap benchmark that resolves the full defect distribution gives a concrete testbed for theories of more complex, non-integrable quenches.</dd></div>
+          <div><dt>Source</dt><dd><a href="https://doi.org/10.1038/s41534-026-01281-4" rel="noopener">doi.org/10.1038/s41534-026-01281-4</a></dd></div>
+        </dl>
+</article>
+<article class="finding field-physics">
+        <div class="finding-num">03</div>
+        <div class="finding-head"><span class="pill physics">physics</span><span class="pill conf-high">high</span></div>
+        <h2>Order-parameter evolution across pressurized UTe<sub>2</sub> superconducting phases</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Zou, Shi, Qiu, Zhang, Zhang, Qiu, Wang, Zeng and collaborators (Nature Communications, VoR 22 Aug 2026; DOI 10.1038/s41467-026-77045-7; arXiv:2601.01843) perform point-contact spectroscopy on the (001) surface of pressurized UTe<sub>2</sub>. Andreev bound states indicate a <span class="eq">p<sub>z</sub></span> component in the pairing, and an extended Blonder–Tinkham–Klapwijk analysis favours odd-<span class="eq">k<sub>z</sub></span> representations (e.g. B<sub>2u</sub> or B<sub>3u</sub>) at both ambient and high pressure. Multiple superconducting phases can be distinguished by a single order-parameter parameter that tracks how the gap evolves under pressure.</dd></div>
+          <div><dt>Why it matters</dt><dd>UTe<sub>2</sub> is a leading spin-triplet / topological superconductivity candidate; symmetry-resolved order-parameter maps under pressure are a prerequisite for identifying which phases could host Majorana modes.</dd></div>
+          <div><dt>Source</dt><dd><a href="https://doi.org/10.1038/s41467-026-77045-7" rel="noopener">doi.org/10.1038/s41467-026-77045-7</a></dd></div>
+        </dl>
+</article>
+<article class="finding field-physics">
+        <div class="finding-num">04</div>
+        <div class="finding-head"><span class="pill physics">physics</span><span class="pill conf-high">high</span></div>
+        <h2>Phase-matching-free sensing with undetected light on a metasurface</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Severs Millard, Gemmell, Schofield, Rahmani, Clark, Phillips, Oulton and collaborators (Nature Communications, VoR 22 Aug 2026; DOI 10.1038/s41467-026-76512-5; arXiv:2506.01175) demonstrate classical sensing with undetected light: a 1500&nbsp;nm idler probes a sample while a silicon camera records a 580&nbsp;nm signal generated by four-wave mixing in a plasmonic nonlinear thin-film metasurface. Bidirectional nonlinear scattering from the ultrathin film modifies interferometer visibility; their model matches measured visibility versus near-infrared transmission, and spectrally resolved visible emission reads out interferometer dispersion — pointing toward ultrafast, phase-matching-free undetected-photon sensing.</dd></div>
+          <div><dt>Why it matters</dt><dd>Sensing at infrared wavelengths while detecting in the visible sidesteps scarce IR detectors; removing bulk phase-matching constraints with a metasurface makes the architecture more compact and CMOS-compatible.</dd></div>
+          <div><dt>Source</dt><dd><a href="https://doi.org/10.1038/s41467-026-76512-5" rel="noopener">doi.org/10.1038/s41467-026-76512-5</a></dd></div>
+        </dl>
+</article>
+<article class="finding field-physics">
+        <div class="finding-num">05</div>
+        <div class="finding-head"><span class="pill physics">physics</span><span class="pill conf-high">high</span></div>
+        <h2>Sequential multi-qubit SPAM through a single readout channel</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Thorvaldson, Hsueh, Monir, Gorman &amp; Simmons (npj Quantum Information, VoR 21 Aug 2026; DOI 10.1038/s41534-026-01353-5) replace per-qubit readout hardware with time-multiplexed quantum non-demolition readout of several data qubits through one channel. Bayesian scheduling procedures keep initialisation and readout fidelities comparable to separate channels: up to four qubits can be measured and initialised at &gt;99.9% and &gt;99.95% respectively even when ancilla single-shot fidelities are only ~95%.</dd></div>
+          <div><dt>Why it matters</dt><dd>Wiring and cryogenic channel counts are a hard scaling bottleneck; sequential single-channel SPAM that preserves high fidelity is a direct lever for denser quantum processors.</dd></div>
+          <div><dt>Source</dt><dd><a href="https://doi.org/10.1038/s41534-026-01353-5" rel="noopener">doi.org/10.1038/s41534-026-01353-5</a></dd></div>
+        </dl>
+</article>
+<article class="finding field-maths">
+        <div class="finding-num">06</div>
+        <div class="finding-head"><span class="pill maths">maths</span><span class="pill conf-high">high</span></div>
+        <h2>Erdős’s conjecture on two-colour van der Waerden numbers</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Campos, Fox &amp; Schildkraut (arXiv:2608.20824, 21 Aug; appearing in Monday’s maths new list) prove that the two-colour van der Waerden number satisfies <span class="eq">w(k) ≥ (1−o(1)) k 2^{k−1}</span> for every positive integer <span class="eq">k</span> — verifying a conjecture of Erdős. Berlekamp (1968) had the same bound when <span class="eq">k−1</span> is prime; the general colouring is realised as a product of Berlekamp colourings over primes.</dd></div>
+          <div><dt>Why it matters</dt><dd>van der Waerden numbers quantify how large an interval can be before monochromatic arithmetic progressions are forced; matching Erdős’s conjectured exponential lower bound for all <span class="eq">k</span> closes a classical Ramsey-theory gap (preprint).</dd></div>
+          <div><dt>Source</dt><dd><a href="https://arxiv.org/abs/2608.20824" rel="noopener">arxiv.org/abs/2608.20824</a></dd></div>
+        </dl>
+</article>
+<article class="finding field-maths">
+        <div class="finding-num">07</div>
+        <div class="finding-head"><span class="pill maths">maths</span><span class="pill conf-high">high</span></div>
+        <h2>Sharp Neumann–Poincaré isoperimetry in every dimension</h2>
+        <dl>
+          <div><dt>What changed</dt><dd>Colbrook &amp; Sadeghi (arXiv:2608.20466, 20 Aug; Monday maths listing) prove a sharp spectral isoperimetric inequality for the adjoint Neumann–Poincaré operator on <span class="eq">C^{1,α}</span> domains in every dimension <span class="eq">d≥2</span>: the sum of the first <span class="eq">d</span> upper min–max eigenvalues is at least <span class="eq">(d−2)/2</span>, so the leading eigenvalue is at least <span class="eq">(d−2)/(2d)</span>, with equality if and only if the domain is a ball. In three dimensions this settles the 1/6-conjecture of Miyanishi and Suzuki, via polarization-tensor / Hashin–Shtrikman arguments and a Newtonian-potential rigidity step.</dd></div>
+          <div><dt>Why it matters</dt><dd>Neumann–Poincaré eigenvalues control layer-potential solvers, plasmon resonances and shape optimisation; a ball-extremal bound in all dimensions turns a long-standing conjecture into a theorem (preprint).</dd></div>
+          <div><dt>Source</dt><dd><a href="https://arxiv.org/abs/2608.20466" rel="noopener">arxiv.org/abs/2608.20466</a></dd></div>
+        </dl>
+</article>
+</div>
+<p class="section-label">Sources</p>
+<ul class="sources">
+<li><a class="src-title" href="https://doi.org/10.1038/s41534-026-01360-6" rel="noopener">Quantum algorithm for linear matrix equations</a><span class="src-meta">Somma, Low, Berry &amp; Babbush · npj Quantum Inf. · DOI 10.1038/s41534-026-01360-6</span></li>
+<li><a class="src-title" href="https://doi.org/10.1038/s41534-026-01281-4" rel="noopener">Quantum quenches from the critical point</a><span class="src-meta">Wang, Grabarits, Cui, del Campo et al. · npj Quantum Inf. · DOI 10.1038/s41534-026-01281-4</span></li>
+<li><a class="src-title" href="https://doi.org/10.1038/s41467-026-77045-7" rel="noopener">Order-parameter evolution in pressurized UTe<sub>2</sub></a><span class="src-meta">Zou, Shi, Qiu et al. · Nat. Commun. · DOI 10.1038/s41467-026-77045-7</span></li>
+<li><a class="src-title" href="https://doi.org/10.1038/s41467-026-76512-5" rel="noopener">Phase-matching-free sensing with undetected light</a><span class="src-meta">Severs Millard, Gemmell, Schofield, Oulton et al. · Nat. Commun. · DOI 10.1038/s41467-026-76512-5</span></li>
+<li><a class="src-title" href="https://doi.org/10.1038/s41534-026-01353-5" rel="noopener">Sequential multi-qubit SPAM via a single channel</a><span class="src-meta">Thorvaldson, Hsueh, Monir, Gorman &amp; Simmons · npj Quantum Inf. · DOI 10.1038/s41534-026-01353-5</span></li>
+<li><a class="src-title" href="https://arxiv.org/abs/2608.20824" rel="noopener">A new lower bound for two-color van der Waerden numbers</a><span class="src-meta">Campos, Fox &amp; Schildkraut · arXiv:2608.20824</span></li>
+<li><a class="src-title" href="https://arxiv.org/abs/2608.20466" rel="noopener">Sharp Neumann–Poincaré isoperimetry in every dimension</a><span class="src-meta">Colbrook &amp; Sadeghi · arXiv:2608.20466</span></li>
+<li><a class="src-title" href="https://doi.org/10.1103/1zsz-clqx" rel="noopener">Privacy in continuous-variable distributed quantum sensing</a><span class="src-meta">de Oliveira Junior et al. · PRX Quantum · DOI 10.1103/1zsz-clqx · watchlist</span></li>
+<li><a class="src-title" href="https://doi.org/10.1038/s41467-026-76903-8" rel="noopener">Field-free sub-nanosecond SOT switching</a><span class="src-meta">Shen, Cheng, Zeng et al. · Nat. Commun. · DOI 10.1038/s41467-026-76903-8 · watchlist</span></li>
+<li><a class="src-title" href="https://arxiv.org/abs/2608.20899" rel="noopener">Concentration phenomena and the Vanishing Mass Conjecture</a><span class="src-meta">Gennaioli &amp; Rindler · arXiv:2608.20899 · watchlist</span></li>
+<li><a class="src-title" href="https://arxiv.org/abs/2608.20472" rel="noopener">Free Burnside groups of large odd exponent have cost 1</a><span class="src-meta">Donoso-Echenique &amp; Silva · arXiv:2608.20472 · watchlist</span></li>
+</ul>
+<p class="section-label">Discarded / out of scope</p>
+<div class="discarded">
+<ul>
+<li>Sunday (23 Aug) and Saturday (22 Aug) digest top picks.</li>
+<li>Nature Physics research highlights (flying-focus LWFA; graphene antidots) — secondary coverage of earlier VoRs.</li>
+<li>Anonymous 21 Aug APS titles; Nature news; biology/medicine Nat. Commun. majority.</li>
+<li>Electrohydrodynamic fluidic neurons; paracrystalline graphite; Comm. Phys. game-theory piece.</li>
+</ul>
+</div>
+<footer class="footer"><span>LisaKnowledge vault</span><span>research/2026-08-24</span></footer></div></body></html>

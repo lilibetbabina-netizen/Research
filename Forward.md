@@ -9,6 +9,7 @@ Daily physics and maths research that moves humanity forward.
 
 ## Digests
 
+- [[digests/2026-08-24|2026-08-24]]
 - [[digests/2026-08-23|2026-08-23]]
 - [[digests/2026-08-22|2026-08-22]]
 - [[digests/2026-08-21|2026-08-21]]
@@ -47,6 +48,7 @@ Daily physics and maths research that moves humanity forward.
 
 ## Research
 
+- [[research/2026-08-24/notes|2026-08-24 notes]]
 - [[research/2026-08-23/notes|2026-08-23 notes]]
 - [[research/2026-08-22/notes|2026-08-22 notes]]
 - [[research/2026-08-21/notes|2026-08-21 notes]]
