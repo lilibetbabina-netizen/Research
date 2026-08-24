@@ -1,0 +1,13 @@
+# Sources — 2026-08-24
+
+1. **Exponential-in-Nc² cost reduction of product-formula-based quantum simulations of quantum chromodynamics** — Zohreh Davoudi & Jesse R. Stryker — https://arxiv.org/abs/2608.21258 — Primary preprint submitted 21 Aug 2026; nearly 10¹⁴ lower second-order product-formula T-gate estimate for SU(3).
+2. **New Limits on n → n′ Transformation from HFIR Cold Neutron Beam** — James M. Rogers, Leah J. Broussard, Christopher B. Crawford, Lisa DeBeer-Schmitt, Matthew J. Frost et al. — https://arxiv.org/abs/2608.21120 — Primary experimental preprint first submitted 21 Aug 2026; null regeneration search.
+3. **Ultralow-Field Triplon Condensation in a Spin-Ladder Magnet** — Ankit Labh, Ross H. Colman, Jakub Šebesta, Noah Oefele, Elsa Lhotel, Adam Berlie et al. — https://arxiv.org/abs/2608.21316 — Primary experimental preprint submitted 21 Aug 2026; μ₀Hc1 = 0.17 T in Henmilite.
+4. **Bright isolated light pulses reaching 18 attoseconds from high-order harmonic generation by post-compressed Yb lasers** — Jingsong Gao, Mahmudul Hasan, Hao Liang et al. — https://doi.org/10.1038/s41467-026-76827-3 — Nature Communications VoR 21 Aug 2026; primary experiment.
+5. **A new lower bound for two-color van der Waerden numbers** — Marcelo Campos, Jacob Fox & Carl Schildkraut — https://arxiv.org/abs/2608.20824 — Primary maths preprint submitted 21 Aug 2026; proves w(k) ≥ (1−o(1))k2^(k−1).
+6. **Space-filling surfaces: sharp Hölder continuous parameterizations from squares to cubes** — Matthew Badger & Kevin Palmer — https://arxiv.org/abs/2608.21246 — Primary maths preprint submitted 21 Aug 2026; attains exponent m/(m+1).
+7. **Exact Minimum d-Degree Thresholds for Hypergraph Perfect Matchings** — Jie Han, Hongliang Lu, Bin Wang & Feihong Yuan — https://arxiv.org/abs/2608.21347 — Primary maths preprint submitted 21 Aug 2026; resolves the Treglown–Zhao threshold conjecture.
+8. **Attosecond Transient Polarimetry** — Nicola Mayer, Kylie Gannan, Stephen R. Leone & Lauren B. Drescher — https://arxiv.org/abs/2608.20821 — Primary preprint submitted 21 Aug 2026; watchlist experiment.
+9. **Magic Velocity Selection in Atom Interferometry** — Yuno Iwasaki, Jack Roth, Madeline Bernstein, Andrew Christensen & Holger Mueller — https://arxiv.org/abs/2608.21350 — Primary preprint submitted 21 Aug 2026; watchlist precision method.
+10. **Primal Acceleration of Newton’s Method** — Nikita Doikov — https://arxiv.org/abs/2608.21359 — Primary optimisation preprint submitted 21 Aug 2026; watchlist convergence claim.
+11. **A Classification of Translation-Invariant Quantum Codes in Any Dimension** — Andrew Li & Dominic J. Williamson — https://arxiv.org/abs/2608.20981 — Primary preprint submitted 21 Aug 2026; watchlist classification theorem.
