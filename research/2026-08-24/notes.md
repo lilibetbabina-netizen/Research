@@ -20,12 +20,12 @@
 - **Confidence:** medium
 - **Key source:** https://arxiv.org/abs/2608.21120
 
-### 3. Triplon condensation reached at only 0.17 tesla in a spin ladder
+### 3. Pressure distinguishes multiple superconducting phases in UTe₂
 - **Field:** physics
-- **What changed:** Labh, Colman, Šebesta, Oefele, Lhotel, Berlie and collaborators (arXiv:2608.21316, 21 Aug) combine thermodynamic, magnetoelastic, muon-spin-rotation and neutron-diffraction measurements with quantum Monte Carlo to identify Henmilite as a quantum-disordered coupled spin ladder. They report the first ultralow-field Bose–Einstein condensation of triplons in this class, with a lower critical field μ₀Hc1 = 0.17 T and an unusually asymmetric ordered dome extending to about 8.2 T.
-- **Why it matters:** A quantum critical point reachable with ordinary laboratory magnets makes a strongly fluctuation-dominated spin ladder unusually accessible for precision studies of quantum criticality.
-- **Confidence:** medium
-- **Key source:** https://arxiv.org/abs/2608.21316
+- **What changed:** Zou, Shi, Qiu, Zhang and collaborators (Nature Communications, VoR 22 Aug; DOI 10.1038/s41467-026-77045-7) use symmetry-sensitive point-contact spectroscopy on the (001) surface of UTe₂ under pressure. Andreev bound states strongly indicate that both ambient- and high-pressure order parameters retain a finite odd-kz pz-wave component; an extended Blonder–Tinkham–Klapwijk analysis distinguishes the pressure-induced phases by the relative pz versus px(y) pairing weight.
+- **Why it matters:** UTe₂ is a leading spin-triplet and topological-superconductor candidate. The measurements do not uniquely settle its order parameter, but they sharply constrain the allowed pairing symmetries and supply a spectroscopic marker for its multiple superconducting phases.
+- **Confidence:** high
+- **Key source:** https://doi.org/10.1038/s41467-026-77045-7
 
 ### 4. Bright isolated soft-X-ray pulses compressed to 18 attoseconds
 - **Field:** physics
@@ -58,4 +58,4 @@
 ## Discarded / out of scope
 - No papers with arXiv submission dates of 22–24 Aug were available in the scanned physics or maths categories; the Monday announcement cycle exposed Friday’s 21 Aug submissions, so the window was widened explicitly rather than padded with older press coverage.
 - Items already covered on 20–23 Aug, including squeezed/cat/GKP preparation, fusion CBET suppression, magnonic pairs and combs, thousand-atom tweezers, AFQMC bulk limits, and Tarski’s linear-order problem.
-- **Watchlist:** Attosecond transient polarimetry validated in helium (arXiv:2608.20821); “magic” velocity selection for suppressing atom-interferometer systematics (arXiv:2608.21350); a primal accelerated Newton method claiming O(1/k³) global convergence with one linear solve per iteration (arXiv:2608.21359); and a classification of a broad chain-complex family of translation-invariant quantum codes in any dimension (arXiv:2608.20981).
+- **Watchlist:** Ultralow-field triplon condensation in Henmilite at 0.17 T (arXiv:2608.21316); a resolution of the Vanishing Mass Conjecture for every first-order constant-coefficient linear differential operator (arXiv:2608.20899); attosecond transient polarimetry validated in helium (arXiv:2608.20821); “magic” velocity selection for suppressing atom-interferometer systematics (arXiv:2608.21350); a primal accelerated Newton method claiming O(1/k³) global convergence with one linear solve per iteration (arXiv:2608.21359); and a classification of a broad chain-complex family of translation-invariant quantum codes in any dimension (arXiv:2608.20981).
