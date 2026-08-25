@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Research — 2026-08-25 · Forward</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--void:#04060c;--panel:rgba(14,22,38,.72);--edge:rgba(140,200,255,.16);--text:#e8f0f8;--muted:#93a7bc;--cyan:#2fe0d2;--cyan2:#6ef0e6;--gold:#f0c46a;--gold2:#ffd993;--display:"Fraunces",Georgia,serif;--body:"Manrope",system-ui,sans-serif;--mono:"JetBrains Mono",monospace;--max:52rem}
+*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--void);color:var(--text);font:1.04rem/1.72 var(--body);overflow-x:hidden}
+.sky,.sky-grid,.sky-noise{position:fixed;inset:0;pointer-events:none}.sky{z-index:-3;background:radial-gradient(1200px 700px at 12% -10%,rgba(47,224,210,.18),transparent 55%),radial-gradient(900px 600px at 92% 8%,rgba(240,196,106,.14),transparent 50%),radial-gradient(100% 100% at 50% 50%,#0a1220,var(--void) 70%)}.sky-grid{z-index:-2;opacity:.4;background-image:linear-gradient(rgba(100,170,220,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(100,170,220,.12) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 50% 20%,#000 20%,transparent 75%)}.sky-noise{z-index:-1;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--cyan2);text-underline-offset:.2em}.shell{width:min(100% - 2rem,calc(var(--max) + 8rem));margin:auto;padding:1.5rem 0 5rem}.topbar,.footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}.brand{color:var(--text);font:600 1.85rem var(--display);text-decoration:none}.brand b{color:var(--cyan);font-style:italic;font-weight:500}.meta-line,.eyebrow,.section-label,.window-box,.pill,.finding dt,.src-meta,.footer{font-family:var(--mono)}.meta-line,.footer{color:var(--muted);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.hero{position:relative;min-height:min(70vh,550px);display:grid;align-content:end;padding:2rem 0 2.5rem;border-bottom:1px solid var(--edge)}.hero-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}.hero-art svg{position:absolute;right:-4%;top:0;width:min(620px,92vw);height:100%}.ring{transform-origin:260px 220px;animation:orbit 48s linear infinite}.ring-2{transform-origin:260px 220px;animation:orbit 72s linear infinite reverse}.wave{fill:none;stroke:var(--cyan);stroke-width:1.4;stroke-dasharray:420;filter:drop-shadow(0 0 6px rgba(47,224,210,.55))}.dot{fill:var(--gold)}@keyframes orbit{to{transform:rotate(360deg)}}.eyebrow{position:relative;margin:0 0 1rem;color:var(--gold);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase}.hero h1{position:relative;margin:0 0 1.1rem;max-width:11ch;font:550 clamp(3.2rem,9vw,5.4rem)/.95 var(--display);letter-spacing:-.035em}.hero h1 em{font-weight:500;background:linear-gradient(120deg,var(--cyan2),#9ad0ff 45%,var(--gold2));background-clip:text;color:transparent}.lede{position:relative;max-width:38rem;margin:0;color:var(--muted);font-size:1.12rem}.window-box{position:relative;margin-top:1.75rem;padding:.95rem 1.2rem;border:1px solid var(--edge);background:rgba(14,22,38,.58);color:var(--muted);font-size:.76rem}.window-box strong{color:var(--cyan2)}
+.section-label{display:flex;align-items:center;gap:1rem;margin:2.75rem 0 1.25rem;color:var(--gold);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}.section-label:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(240,196,106,.55),transparent)}.findings{display:grid;gap:1.5rem}.finding{position:relative;display:grid;grid-template-columns:4.5rem 1fr;gap:.25rem 1.25rem;padding:1.6rem 1.6rem 1.6rem 1.35rem;border:1px solid var(--edge);background:linear-gradient(155deg,rgba(47,224,210,.06),transparent 40%),var(--panel);box-shadow:0 18px 50px rgba(0,0,0,.35)}.finding.field-maths{background:linear-gradient(155deg,rgba(240,196,106,.07),transparent 40%),var(--panel)}.finding-num{grid-row:1/span 3;padding-top:.15rem;color:var(--cyan2);font:500 2.8rem/1 var(--display)}.field-maths .finding-num{color:var(--gold2)}.finding-head{display:flex;gap:.45rem}.pill{padding:.28rem .6rem;border:1px solid;border-radius:999px;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}.pill.physics{color:var(--cyan2);background:rgba(47,224,210,.12);border-color:rgba(47,224,210,.35)}.pill.maths{color:var(--gold2);background:rgba(240,196,106,.12);border-color:rgba(240,196,106,.35)}.pill.conf-high{color:#8fe3b0;border-color:rgba(80,200,140,.35)}.pill.conf-medium{color:var(--gold2);border-color:rgba(240,196,106,.35)}.finding h2{margin:.35rem 0 .85rem;font:550 clamp(1.55rem,3vw,2rem)/1.15 var(--display)}.finding dl{margin:0;display:grid;gap:.9rem}.finding dt{margin-bottom:.25rem;color:var(--muted);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase}.finding dd{margin:0}
+.sources{list-style:none;margin:0;padding:0}.sources li{display:grid;gap:.2rem;padding:1.05rem 0;border-bottom:1px solid rgba(140,200,255,.12)}.src-title{color:var(--text);font:550 1.25rem var(--display);text-decoration:none}.src-meta{color:var(--muted);font-size:.7rem}.discarded{padding:1.25rem 1.35rem;border:1px dashed rgba(140,200,255,.22);background:rgba(10,16,28,.55);color:var(--muted)}.discarded ul{margin:.55rem 0 0;padding-left:1.15rem}.footer{margin-top:3.5rem;padding-top:1.35rem;border-top:1px solid var(--edge)}
+@media(max-width:700px){.finding{grid-template-columns:1fr}.finding-num{grid-row:auto;font-size:2.2rem}.hero{min-height:480px}.hero-art svg{opacity:.45}}
+</style>
+</head>
+<body>
+<div class="sky"></div><div class="sky-grid"></div><div class="sky-noise"></div>
+<div class="shell">
+<header class="topbar"><a class="brand" href="../index.html">Forward <b>Research</b></a><p class="meta-line">Physics · Maths · 2026-08-25</p></header>
+<section class="hero">
+<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg"><circle class="ring" cx="260" cy="220" r="150" stroke="rgba(47,224,210,.35)" stroke-width="1" stroke-dasharray="4 10"/><circle class="ring-2" cx="260" cy="220" r="100" stroke="rgba(240,196,106,.4)" stroke-width="1" stroke-dasharray="2 8"/><path class="wave" d="M40 260 C100 180 160 320 220 240 S340 140 400 220 S470 300 500 230"/><circle class="dot" cx="260" cy="220" r="4"/></svg></div>
+<p class="eyebrow">Daily laboratory notes</p>
+<h1>Field notes for <em>25 Aug</em></h1>
+<p class="lede">Kerr uniqueness closes a multi-horizon balance case, four-dimensional hyperplane equipartition fails, moiré excitons are mapped site by site, and quantum graph-spectrum queries cross an exponential-to-polynomial divide.</p>
+<div class="window-box"><strong>Observation window</strong><br />Primary: 2026-08-24 → 2026-08-25 (Europe/Athens)<br />Tuesday arXiv listings + 24 Aug journal versions; no extension used for top picks</div>
+</section>
+
+<p class="section-label">Findings</p>
+<div class="findings">
+<article class="finding field-physics"><div class="finding-num">01</div><div class="finding-head"><span class="pill physics">physics</span><span class="pill conf-medium">medium</span></div><h2>Kerr uniqueness with disconnected horizons</h2><dl>
+<div><dt>What changed</dt><dd>Han, Khuri, Weinstein &amp; Xiong prove that a regular, asymptotically flat, axially symmetric, stationary vacuum spacetime cannot have multiple balanced horizon components when each degenerate component has nonzero angular momentum. Every finite axis rod would carry a negative angle defect—an external strut—and, with standard analyticity and regularity assumptions, Kerr remains the rotating stationary vacuum black hole.</dd></div>
+<div><dt>Why it matters</dt><dd>The theorem closes an important multi-black-hole loophole in the mathematical foundation used by gravitational-wave and strong-gravity tests, within its stated symmetry class.</dd></div>
+<div><dt>Source</dt><dd><a href="https://arxiv.org/abs/2608.23325" rel="noopener">arXiv:2608.23325</a></dd></div></dl></article>
+
+<article class="finding field-maths"><div class="finding-num">02</div><div class="finding-head"><span class="pill maths">maths</span><span class="pill conf-medium">medium</span></div><h2>Grünbaum’s last hyperplane-partition case is negative</h2><dl>
+<div><dt>What changed</dt><dd>Soberón constructs a smooth positive density in R<sup>4</sup> that four affine hyperplanes cannot split into 16 equal-mass regions. The computer-assisted counterexample settles the only open dimension of Grünbaum’s 1960 conjecture, disproves Ramos’ general formula and fixes Δ(1,4)=5.</dd></div>
+<div><dt>Why it matters</dt><dd>A 66-year-old problem in topological combinatorics and computational geometry now has a complete dimensional answer.</dd></div>
+<div><dt>Source</dt><dd><a href="https://arxiv.org/abs/2608.23312" rel="noopener">arXiv:2608.23312</a></dd></div></dl></article>
+
+<article class="finding field-physics"><div class="finding-num">03</div><div class="finding-head"><span class="pill physics">physics</span><span class="pill conf-high">high</span></div><h2>Moiré excitons located inside one unit cell</h2><dl>
+<div><dt>What changed</dt><dd>Westenberg, Eek, Verbakel and collaborators use room-temperature photocurrent atomic-force microscopy to map excitons in a 2° twisted MoS<sub>2</sub> bilayer with nanometre resolution. Direct and indirect excitons occupy different stacking registries, and a Wannier-based model reproduces their energies and localization.</dd></div>
+<div><dt>Why it matters</dt><dd>Registry-resolved measurements give designers a direct test of moiré-exciton models and a device-compatible route to engineered excitonic lattices.</dd></div>
+<div><dt>Source</dt><dd><a href="https://doi.org/10.1038/s41567-026-03425-x" rel="noopener">DOI 10.1038/s41567-026-03425-x</a></dd></div></dl></article>
+
+<article class="finding field-maths"><div class="finding-num">04</div><div class="finding-head"><span class="pill maths">maths</span><span class="pill conf-medium">medium</span></div><h2>Quantum graph-spectrum queries: exponential to polynomial</h2><dl>
+<div><dt>What changed</dt><dd>Li, Liao &amp; Yang prove a 2<sup>Ω(1/ε)</sup> classical local-query lower bound for estimating an unweighted graph’s spectral density, matching the known upper bound in the exponent. Their coherent quantum model uses Õ(ε<sup>−3</sup>) queries, with an Õ(ε<sup>−4/3</sup>) lower bound.</dd></div>
+<div><dt>Why it matters</dt><dd>The result pins down a classical barrier for analysing huge graphs and supplies a concrete task where quantum access changes the accuracy scaling qualitatively.</dd></div>
+<div><dt>Source</dt><dd><a href="https://arxiv.org/abs/2608.22769" rel="noopener">arXiv:2608.22769</a></dd></div></dl></article>
+</div>
+
+<p class="section-label">Sources</p>
+<ul class="sources">
+<li><a class="src-title" href="https://arxiv.org/abs/2608.23325" rel="noopener">Kerr Black Hole Uniqueness</a><span class="src-meta">Han, Khuri, Weinstein &amp; Xiong · arXiv:2608.23325</span></li>
+<li><a class="src-title" href="https://arxiv.org/abs/2608.23312" rel="noopener">Four hyperplanes do not always equipartition a mass in R⁴</a><span class="src-meta">Pablo Soberón · arXiv:2608.23312</span></li>
+<li><a class="src-title" href="https://doi.org/10.1038/s41567-026-03425-x" rel="noopener">Real-space imaging of moiré-confined excitons</a><span class="src-meta">Westenberg, Eek, Verbakel et al. · Nature Physics · DOI 10.1038/s41567-026-03425-x</span></li>
+<li><a class="src-title" href="https://arxiv.org/abs/2608.22769" rel="noopener">Classical and quantum spectral density estimation</a><span class="src-meta">Li, Liao &amp; Yang · arXiv:2608.22769</span></li>
+<li><a class="src-title" href="https://arxiv.org/abs/2608.23201" rel="noopener">Universality of the conformal anomaly</a><span class="src-meta">Maibach &amp; Peltola · arXiv:2608.23201 · watchlist</span></li>
+<li><a class="src-title" href="https://arxiv.org/abs/2608.22736" rel="noopener">Parity-dependent molecular spin chains on a superconductor</a><span class="src-meta">Vaxevani, Ortuzar et al. · arXiv:2608.22736 · watchlist</span></li>
+<li><a class="src-title" href="https://arxiv.org/abs/2608.22838" rel="noopener">Current-induced orbital quadrupole accumulation</a><span class="src-meta">Lee, Ji, Park et al. · arXiv:2608.22838 · watchlist</span></li>
+</ul>
+
+<p class="section-label">Discarded / out of scope</p>
+<div class="discarded"><ul>
+<li>The three theorem/algorithm top picks are unreviewed preprints and are marked medium confidence.</li>
+<li>24–25 Aug press stories about sound-protected spins, cavity-enhanced superconductivity and atomic-scale double-slit interferometry covered earlier primary publication dates.</li>
+<li>The hybrid nanophotonic cold-atom trap cited by 25 Aug coverage has a 9 Jul Nature Photonics version of record.</li>
+</ul></div>
+<footer class="footer"><span>LisaKnowledge vault</span><span>research/2026-08-25</span></footer>
+</div>
+</body>
+</html>
